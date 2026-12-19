@@ -159,6 +159,9 @@
   var BOT = "mira_numerolog_bot";
   // ?s=tt_bio becomes /start tt_bio, so the bot knows where people came from.
   var raw = new URLSearchParams(location.search).get("s") || "web";
+  // The TikTok bio says ?s=tt_bio: its videos promise compatibility, so the bot opens it right after meeting.
+  var REDIRECT = { tt_bio: "cm_tt_bio" };
+  raw = REDIRECT[raw] || raw;
   var start = /^[A-Za-z0-9_-]{1,64}$/.test(raw) ? raw : "web";
   var https = "https://t.me/" + BOT + "?start=" + encodeURIComponent(start);
   var ua = navigator.userAgent || "";
